@@ -7,6 +7,8 @@
   --edge: #e1dacd;
   --accent: #be522c;
   --scene: url('assets/day.png');
+  --position: 50%;
+  --width: 100%;
   color-scheme: light;
   font: 100%/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--text);
@@ -57,8 +59,52 @@ nav [aria-current]::after {
 .night .sun { display: block; }
 .hero { position: relative; isolation: isolate; min-height: clamp(28.75rem, 35vw, 37.8rem); }
 .scene {
-  position: absolute; inset: 0; z-index: -1; background: var(--scene) no-repeat center bottom;
-  background-size: 100% auto;
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  background: var(--scene) no-repeat var(--position) bottom / var(--width) auto;
+}
+.scene:has(canvas.ready) { background: none; }
+canvas[data-view] {
+  image-rendering: pixelated; position: absolute; pointer-events: none;
+  bottom: 0; z-index: -1; height: auto; display: block;
+}
+.scene canvas {
+  width: var(--width); left: var(--position);
+  transform: translateX(calc(-1 * var(--position)));
+}
+#projects, #about { position: relative; isolation: isolate; overflow: hidden; }
+#projects canvas, #about canvas {
+  width: max(100%, 52rem); left: 50%; transform: translateX(-50%);
+  mask-image: linear-gradient(transparent, #0004 34%, #000 77%);
+}
+#about canvas { left: 75%; transform: translateX(-75%); }
+#about .bio { text-wrap: pretty; }
+#projects .project { box-shadow: 0 4px 14px #39271408; }
+@media (min-width: 110rem) {
+  #projects canvas, #about canvas { max-height: 23rem; }
+}
+@media (max-width: 48rem) {
+  #projects canvas { width: max(100%, 43rem); }
+  #about canvas { width: max(100%, 43rem); left: 67%; transform: translateX(-67%); }
+}
+@media (max-width: 34rem) {
+  #projects canvas { width: 145%; }
+  #about canvas { left: 75%; transform: translateX(-75%); }
+}
+:root.twilight {
+  --text: #0c0a0c; --body: #080708; --muted: #080708; --accent: #381708;
+}
+:root.night.twilight {
+  --text: #fff; --body: #fff; --muted: #fff; --accent: #ffe1b8;
+}
+
+.twilight .primary { transition: none; }
+.twilight .intro { text-shadow: 0 0 .6em var(--paper); }
+.twilight .primary { text-shadow: none; }
+:root.night.twilight .primary { color: #1b2434; }
+:root.twilight:not(.night) .primary { color: #faf7f0; }
+:root.night .scene::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 52% 54% at 18% 48%, var(--shade,transparent), transparent);
 }
 .intro { padding-block: clamp(2.75rem, 3.6vw, 5.1rem) max(11rem, 14vw); }
 h1 { font: 500 clamp(4.7rem, 7.3vw, 8rem)/1.08 Georgia, 'Times New Roman', serif; letter-spacing: -.054em; margin-left: -.04em; }
@@ -70,7 +116,7 @@ h1 span { color: #d5693b; }
 .primary:hover { background: var(--accent); color: var(--paper); }
 .location { color: var(--body); font-size: .98rem; gap: .38rem; }
 .location svg { width: 1.13rem; }
-#projects { padding-block: 3.2rem 4.5rem; }
+#projects { padding-block: 3.2rem clamp(8rem, 11vw, 17rem); }
 .section-head, footer { justify-content: space-between; }
 .section-head { margin-bottom: 1.52rem; }
 h2 { font-size: 1.68rem; letter-spacing: .01em; font-weight: 650; }
@@ -91,12 +137,21 @@ h3 { font-size: 1.34rem; letter-spacing: -.03em; font-weight: 650; }
 .stack { margin-top: auto; font-size: .89rem; color: var(--muted); gap: .8rem; flex-wrap: wrap; }
 .stack span { display: inline-flex; align-items: center; gap: .45rem; }
 .stack span::before { content: ""; display: inline-block; width: 1px; height: .85em; background: var(--edge); margin-right: .35rem; }
-.stack span:first-child::before { margin: 0; width: .6rem; height: .6rem; background: #48769b; border-radius: 50%; }
-#about, footer { border-top: 1px solid var(--edge); }
-#about { padding-block: 3.4rem 4rem; display: grid; grid-template-columns: 1fr 3fr; }
+.stack span:first-child::before { display: none; }
+
+#about { padding-block: 3.4rem clamp(9rem, 13vw, 22rem); }
+.about-copy { display: grid; grid-template-columns: 1fr 3fr; }
 .bio { max-width: 45rem; color: var(--body); line-height: 2; font-size: 1.06rem; }
 .bio p + p { margin-top: 1em; }
-footer { padding-block: 1.75rem; color: var(--muted); font-size: .93rem; }
+footer { padding-block: 1.4rem; color: var(--muted); font-size: .93rem; }
+#motion { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+#motion::before { content: ""; width: .24rem; height: .7rem; border-inline: 2px solid; }
+#motion[data-paused]::before { width: 0; height: 0; border: .38rem solid transparent; border-left: .55rem solid; border-right: 0; }
+@media (max-width: 28rem) {
+  footer { font-size: .83rem; }
+  :lang(en) footer { flex-wrap: wrap; }
+  :lang(en) #motion { order: 3; width: 100%; justify-content: center; }
+}
 @media (min-width: 108rem) {
   .hero { min-height: 35vw; }
   .intro { padding-top: 6vw; }
@@ -114,7 +169,7 @@ footer { padding-block: 1.75rem; color: var(--muted); font-size: .93rem; }
   .wrap { width: 89%; }
   .intro { padding-top: 2.2rem; }
   .hero { min-height: 26.8rem; }
-  .scene { background-size: max(100%,55rem) auto; background-position-x: 53%; }
+  .scene { --width: max(100%,55rem); --position: 53%; }
   .intro p { font-size: 1rem; max-width: 25rem; }
   .project { padding: 1rem; }
   .project-heading { gap: .6rem; }
@@ -141,19 +196,19 @@ footer { padding-block: 1.75rem; color: var(--muted); font-size: .93rem; }
   .contacts { gap: 1rem; margin-top: 1.3rem; }
   .primary { font-size: .95rem; padding: .56rem 1rem; }
   .location { font-size: .9rem; }
-  .scene { background-size: 52rem auto; background-position-x: 73%; }
-  #projects { padding-block: 2.1rem 2.7rem; }
+  .scene { --width: 52rem; --position: 73%; }
+  #projects { padding-block: 2.1rem 7.3rem; }
   h2 { font-size: 1.4rem; }
   :lang(en) h2 { font-size: 1.58rem; }
   .section-head { margin-bottom: 1rem; }
   .repos { font-size: .89rem; }
-  .projects, #about { grid-template-columns: 1fr; gap: 1rem; }
+  .projects, .about-copy { grid-template-columns: 1fr; gap: 1rem; }
   .project { padding: 1.38rem; }
   .project-heading img { width: 36px; }
   .project-heading svg { display: block; }
   .project-heading { gap: .9rem; }
   .project p { margin: .85rem 0 1rem; }
-  #about { padding-block: 2.2rem; }
+  #about { padding-block: 2.2rem 8rem; }
   .bio { font-size: 1rem; }
 }
 @media (max-width: 34rem) {
@@ -165,19 +220,14 @@ footer { padding-block: 1.75rem; color: var(--muted); font-size: .93rem; }
   #theme svg { width: 1.22rem; }
   .intro { padding-block: 1.85rem 15.6rem; }
   .intro p span { display: inline; }
-  .scene { background-size: 47rem auto; background-position-x: 83%; }
+  .scene { --width: 47rem; --position: 83%; }
 }
 @media (max-width: 23.5rem) {
   .brand { font-size: 0; gap: 0; }
   .wrap { width: 90%; }
   .contacts { gap: .8rem; }
   .location { font-size: .85rem; }
-  .scene { background-position-x: 81%; }
+  .scene { --position: 81%; }
   :lang(en) h2 { font-size: 1.31rem; }
   .repos { font-size: .82rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
-

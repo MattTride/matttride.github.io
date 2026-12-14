@@ -6,8 +6,9 @@
   <title>Matt Tride · 网络空间安全</title>
   <meta name="description" content="Matt Tride 的个人主页。网络空间安全专业学生，用 Python 做主机监测、日志分析和网页检查工具。">
   <link rel="icon" href="assets/cat.png">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="landscape.js" defer></script>
+  <script src="main.js?v=2" defer></script>
 </head>
 <body id="home">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -32,7 +33,7 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="name">
-      <div class="scene" aria-hidden="true"></div>
+      <div class="scene" aria-hidden="true"><canvas width="720" height="252" data-view="ridge"></canvas></div>
       <div class="intro wrap">
         <h1 id="name">Matt Tride<span>.</span></h1>
         <p><span data-en="Cybersecurity student building tools in Python.">网络空间安全专业学生，用 Python 写安全工具。</span>
@@ -46,53 +47,60 @@
         </div>
       </div>
     </section>
-    <section id="projects" class="wrap">
-      <div class="section-head">
-        <h2 data-en="Selected projects">精选项目</h2>
-        <a class="repos" href="https://github.com/MattTride?tab=repositories">
-          <span data-en="All repositories">全部仓库</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V5a2 2 0 0 1 2-2h13v13H6a2.5 2.5 0 1 0 0 5h1m12-5v5h-2m-7-2v4l2-1.5 2 1.5v-4"/></svg>
-        </a>
-      </div>
-      <div class="projects">
-        <a class="project" href="https://github.com/MattTride/PyHIDS">
-          <div class="project-heading">
-            <img src="assets/monitor.png" width="40" alt="">
-            <h3>PyHIDS</h3>
-            <svg aria-hidden="true"><use href="#github"/></svg>
-          </div>
-          <p data-en="Monitors file changes and suspicious sign-ins, with live alerts in a web dashboard.">监测文件变动和异常登录，在网页上实时查看主机告警。</p>
-          <div class="stack"><span>Python</span><span>SQLite</span><span>Docker</span></div>
-        </a>
-        <a class="project" href="https://github.com/MattTride/BlueWarden">
-          <div class="project-heading">
-            <img src="assets/shield.png" width="40" alt="">
-            <h3>BlueWarden</h3>
-            <svg aria-hidden="true"><use href="#github"/></svg>
-          </div>
-          <p data-en="Flags suspicious activity in SSH and web logs and maps the findings to MITRE ATT&CK.">从 SSH 和 Web 日志中找出可疑活动，按 MITRE ATT&CK 分类并导出报告。</p>
-          <div class="stack"><span>Python</span><span>MITRE ATT&CK</span></div>
-        </a>
-        <a class="project" href="https://github.com/MattTride/WebCrawler">
-          <div class="project-heading">
-            <img src="assets/globe.png" width="40" alt="">
-            <h3>Crawl Studio</h3>
-            <svg aria-hidden="true"><use href="#github"/></svg>
-          </div>
-          <p data-en="A desktop app for inspecting page text, links and media, with several export formats.">用桌面应用检查网页正文、链接和媒体资源，支持多种格式导出。</p>
-          <div class="stack"><span>Python</span><span>Tkinter</span></div>
-        </a>
+    <section id="projects">
+      <canvas aria-hidden="true" data-view="lake" width="720" height="152"></canvas>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-en="Selected projects">精选项目</h2>
+          <a class="repos" href="https://github.com/MattTride?tab=repositories">
+            <span data-en="All repositories">全部仓库</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V5a2 2 0 0 1 2-2h13v13H6a2.5 2.5 0 1 0 0 5h1m12-5v5h-2m-7-2v4l2-1.5 2 1.5v-4"/></svg>
+          </a>
+        </div>
+        <div class="projects">
+          <a class="project" href="https://github.com/MattTride/PyHIDS">
+            <div class="project-heading">
+              <img src="assets/monitor.png" width="40" alt="">
+              <h3>PyHIDS</h3>
+              <svg aria-hidden="true"><use href="#github"/></svg>
+            </div>
+            <p data-en="Monitors file changes and suspicious sign-ins, with live alerts in a web dashboard.">监测文件变动和异常登录，在网页上实时查看主机告警。</p>
+            <div class="stack"><span>Python</span><span>SQLite</span><span>Docker</span></div>
+          </a>
+          <a class="project" href="https://github.com/MattTride/BlueWarden">
+            <div class="project-heading">
+              <img src="assets/shield.png" width="40" alt="">
+              <h3>BlueWarden</h3>
+              <svg aria-hidden="true"><use href="#github"/></svg>
+            </div>
+            <p data-en="Flags suspicious activity in SSH and web logs and maps the findings to MITRE ATT&CK.">从 SSH 和 Web 日志中找出可疑活动，按 MITRE ATT&CK 分类并导出报告。</p>
+            <div class="stack"><span>Python</span><span>MITRE ATT&CK</span></div>
+          </a>
+          <a class="project" href="https://github.com/MattTride/WebCrawler">
+            <div class="project-heading">
+              <img src="assets/globe.png" width="40" alt="">
+              <h3>Crawl Studio</h3>
+              <svg aria-hidden="true"><use href="#github"/></svg>
+            </div>
+            <p data-en="A desktop app for inspecting page text, links and media, with several export formats.">用桌面应用检查网页正文、链接和媒体资源，支持多种格式导出。</p>
+            <div class="stack"><span>Python</span><span>Tkinter</span></div>
+          </a>
+        </div>
       </div>
     </section>
-    <section id="about" class="wrap">
-      <h2 data-en="About me">关于我</h2>
-      <div class="bio">
-        <p data-en="I’m Matt, a cybersecurity undergraduate. I built PyHIDS to catch changes on a host as they happen. That left me with another question. How much of an incident could I piece together from yesterday’s logs? That’s where BlueWarden started.">我是 Matt，正在读网络空间安全专业。做 PyHIDS 时，我关心的是主机上刚刚发生了什么。后来我又想，如果手里只有昨天的日志，还能还原出多少细节？于是有了 BlueWarden。</p>
-        <p data-en="I’m studying application and container security, and looking for an internship in security engineering, application security or blue-team operations.">最近在学应用安全和容器安全，也在找安全工程、应用安全或蓝队方向的实习。</p>
+    <section id="about">
+      <canvas aria-hidden="true" data-view="camp" width="720" height="152"></canvas>
+      <div class="wrap about-copy">
+        <h2 data-en="About me">关于我</h2>
+        <div class="bio">
+          <p data-en="I’m Matt, a cybersecurity undergraduate. I built PyHIDS to catch changes on a host as they happen. That left me with another question. How much of an incident could I piece together from yesterday’s logs? That’s where BlueWarden started.">我是 Matt，正在读网络空间安全专业。做 PyHIDS 时，我关心的是主机上刚刚发生了什么。后来我又想，如果手里只有昨天的日志，还能还原出多少细节？于是有了 BlueWarden。</p>
+          <p data-en="I’m studying application and container security.">最近在学应用安全和容器安全。</p>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© Matt Tride</span><a href="#home" data-en="Back to top">回到顶部</a></footer>
+  <footer class="wrap"><span>© Matt Tride</span>
+    <button id="motion" type="button">暂停背景</button>
+    <a href="#home" data-en="Back to top">回到顶部</a></footer>
 </body>
 </html>
-
